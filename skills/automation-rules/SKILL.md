@@ -108,7 +108,7 @@ NEVER rules specific to this skill (universal anti-fabrication and tool-routing 
   | `transaction.trandate` | NetSuite Transaction Date |
   | `transaction.duedate` | NetSuite Due Date |
 
-  **Operators translate too.** Operator IDs (1 = Equals, 2 = Contains, 3 = Begins With, 4 = Ends With, 5 = Any Of, 6 = Greater Than, 7 = Less Than) become the verb in the proposal: *"Bank Merchant contains 'Arcus Project'"*, *"Bank Description begins with 'INTEREST PAYMENT'"*, *"Merchant any of 'Amazon Web Services, Microsoft Azure'"*. The operator ID itself is never shown.
+  **Operators translate too.** Operator IDs (1 = Is, 2 = Contains, 3 = Begins With, 4 = Any Of, 5 = None Of, 6 = Greater Than, 7 = Less Than) become the verb in the proposal: *"Bank Merchant contains 'Arcus Project'"*, *"Bank Description begins with 'INTEREST PAYMENT'"*, *"Merchant any of 'Amazon Web Services, Microsoft Azure'"*. The operator ID itself is never shown.
 
   **Forbidden in user-facing rule output — by exact string:**
   - `custrecord_ngob_banktran_merchant CONTAINS "..."`, `custrecord_ngob_banktran_description BEGINS WITH "..."`, or any other `custrecord_ngob_*` field ID paired with a literal value.
