@@ -93,7 +93,7 @@ Use Type 2 when match history shows the user manually created JEs to reconcile b
 
 ### `transactionTemplateLines` shapes
 
-The MCP `createNetCashCreateTransactionRule` tool exposes only these fields per template line: `source` (1 = Bank Account line, 2 = Offset Account line), `account`, `memo`, `entity`, `taxCode`. **Department, Class, Location, and Business Unit (and any other custom segments) are not exposed by the MCP tool** — they must be set via the NetCash UI on the rule's Transaction Template tab after the rule is created. Verified against the live MCP `createNetCashCreateTransactionRule` schema, which enumerates exactly those five fields.
+The MCP `createNetCashCreateTransactionRule` tool exposes only these fields per template line: `source` (1 = Bank Account line, 2 = Offset Account line), `account`, `memo`, `entity`, `taxCode`. **Department, Class, Location, and Business Unit (and any other custom segments) are not exposed by the MCP tool** — they must be set via the NetCash UI on the rule's Transaction Template tab after the rule is created. The live MCP `createNetCashCreateTransactionRule` schema enumerates exactly those five fields.
 
 - Minimal (memo + GL account set later in NetCash): `[{ "source": 1 }]`
 - With memo: `[{ "source": 1, "memo": "Monthly bank fee" }]`

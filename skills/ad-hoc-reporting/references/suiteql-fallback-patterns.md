@@ -102,7 +102,7 @@ ORDER BY
 
 **When to use:** User says "run my saved search called X" or references a customer-built saved search by name.
 
-**Primary path — run it directly** (saved-search tools verified working 2026-06-02): use the `ad-hoc-reporting` SKILL's "Saved searches" workflow — `ns_listSavedSearches` (find by name) → confirm the match → `ns_runSavedSearch` (paged via `range_start` / `range_end`). This returns the exact output the saved search produces; prefer it over reconstructing the search in SQL.
+**Primary path — run it directly**: use the `ad-hoc-reporting` SKILL's "Saved searches" workflow — `ns_listSavedSearches` (find by name) → confirm the match → `ns_runSavedSearch` (paged via `range_start` / `range_end`). This returns the exact output the saved search produces; prefer it over reconstructing the search in SQL.
 
 **Fallback — reconstruct in SuiteQL** only when the named search can't be found or won't run (e.g., the user describes a search they haven't actually saved, or `ns_runSavedSearch` errors on an unusual standalone search type):
 

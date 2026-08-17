@@ -55,7 +55,7 @@ A single entity accounts for **> 20% of total spend** over the lookback window.
 
 - **10% would be too noisy.** In a typical controller's portfolio of operating expenses, several vendors will routinely sit between 10-15%. Flagging at 10% generates more false positives than insight.
 - **50% would miss meaningful concentrations.** Many real customer environments have a single vendor at 25-35% (often AWS, Stripe net deposits, or a major supplier). Concentration at this level is decision-relevant — refinancing terms, contingency planning, vendor-risk reviews — and a 50% threshold misses it entirely.
-- **20% is the empirical break.** Above 20%, concentration is uncommon enough to be noteworthy and material enough to warrant action. This is heuristic, not derived from data — revisit if pilot feedback shows a different break is more useful.
+- **20% is the empirical break.** Above 20%, concentration is uncommon enough to be noteworthy and material enough to warrant action. This is heuristic, not derived from data — revisit if customer feedback shows a different break is more useful.
 
 ### Month-over-month deltas
 
@@ -69,7 +69,7 @@ The "absolute dollar terms" requirement filters out small-base noise. A merchant
 2. Compute `pct_change = delta / month_n-1` (or `month_n` if `month_n-1` is zero).
 3. Surface if `pct_change > 30%` **AND** `delta` is material at the account scale (heuristic: top 50% of all deltas observed in the comparison, or > $1,000 absolute, whichever is stricter).
 
-The "material at account scale" filter is to avoid surfacing 30 trivial alerts on a high-volume account. Tune in pilot.
+The "material at account scale" filter is to avoid surfacing 30 trivial alerts on a high-volume account. Tune based on customer feedback.
 
 **Comparison window:**
 
@@ -97,7 +97,7 @@ Per-merchant or per-category z-score, not portfolio-wide. The trailing 90-day wi
 - 3σ flags ~0.3% → matches "this is genuinely surprising" intuition
 - 4σ flags ~0.006% → too restrictive; misses the soft-anomaly cases controllers want to see
 
-3σ is the standard-deviation convention in most anomaly-detection literature; it's the right tradeoff for surfacing roughly 1-2 anomalies per typical month per account, which matches what controllers find actionable in pilot conversations.
+3σ is the standard-deviation convention in most anomaly-detection literature; it's the right tradeoff for surfacing roughly 1-2 anomalies per typical month per account, which matches what controllers find actionable in practice.
 
 ## When to drop a pattern from ranking
 

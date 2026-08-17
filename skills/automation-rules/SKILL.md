@@ -117,7 +117,7 @@ NEVER rules specific to this skill (universal anti-fabrication and tool-routing 
 
   Internal tool calls (`validateNetCashAutomationRuleFields`, `createNetCash*Rule`, the `filters` / `matchCriteria` / `groupingCriteria` JSON payload) still use raw field IDs and numeric operator IDs — that's the wire format the engine consumes, and it's separate from the user-facing proposal. The split is exactly the same one CLAUDE.md states for matching: *field IDs internal, human labels external*. The proposal is external.
 
-  **Example — correct shape for the Arcus rule from pilot:**
+  **Example — correct shape for the Arcus rule:**
 
   ```
   Type: Cash Application

@@ -121,7 +121,7 @@ Once the checklist passes, produce the summary: list what could not be matched a
   - *"The previous passes found enough"*
   - *"These outbound transfers don't have clear vendor names anyway"*
 
-  Each pass is 1–2 tool calls. The cost of skipping is missing legitimate matches the user has no way to recover. In testing this rule was violated and silently dropped 11 high-confidence bill matches worth ~$130K; the user only caught it by asking explicitly. Don't be that run.
+  Each pass is 1–2 tool calls. The cost of skipping is missing legitimate matches the user has no way to recover. In practice, violating this rule has silently dropped 11 high-confidence bill matches worth ~$130K; the user only caught it by asking explicitly. Don't be that run.
 
 - EVERY pass must leave a one-line acknowledgment in the output, even an empty pass. Acceptable shapes:
   - *"Pass 3 — Bill Matching: 0 remaining unmatched withdrawals to evaluate"* (no in-scope work)
@@ -146,7 +146,7 @@ Once the checklist passes, produce the summary: list what could not be matched a
 
 - **The match table shape has five required columns: `#`, `Bank transaction`, `GL transaction`, `Confidence`, `Notes`.** None of these are optional. A table missing `Confidence` or `Notes` is non-conforming and must be re-rendered. A table that flattens cells into separate columns (e.g., `Bank# | Amount | Date | → GL | Entity` as five thin columns) is also non-conforming — the Bank and GL cells are packed multi-segment cells using `•` separators, holding amount + date + descriptor (Bank) or amount + date + entity + doc# + memo (GL). See "Match table" and "Field layering" sections for the cell shape.
 
-  **Specific non-conforming shapes seen in pilot — do not produce these:**
+  **Specific non-conforming shapes seen in practice — do not produce these:**
   - `Bank ID | Bank | GL line | GL ref | Amount` — uses internal record IDs (bank-record-ID `2829`, GL line uniquekey `75238`) as column values, omits `Confidence` and `Notes` entirely, splits the packed Bank and GL cells into thin one-fact-per-column shape. The user sees no entity, no memo, no confidence — nothing to verify the match against.
   - `Bank ID | Date | Amount | → Invoice | Open` — same pattern with a different label set: bank record ID as `#`, no entity name on either side, no memo, no Confidence, no Notes. The match is asserted but the evidence is missing.
   - Any table whose columns are some subset of *{Bank ID, GL line, doc #, amount, date}* without `Bank transaction` (packed), `GL transaction` (packed), `Confidence`, and `Notes` as named columns. That shape is an investigation worksheet, not a match presentation.
