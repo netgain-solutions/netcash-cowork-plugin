@@ -145,14 +145,14 @@ Four more commands round out the surface:
 
 See the [README Slash commands](README.md#slash-commands) table for the full reference.
 
-## A few things to know during pilot
+## A few things to know
 
-A few areas of NetCash have known rough edges that the plugin works around in v1. The full list is in [README — Pilot considerations](README.md#pilot-considerations). The one most likely to surface in your first sessions:
+A few areas of NetCash have known rough edges that the plugin works around. The full list is in [README — Known limitations](README.md#known-limitations). The one most likely to surface in your first sessions:
 
 - **Some bank-feed integrations don't auto-trigger automation rules.** If you've set up rules that aren't firing on transactions from a particular provider, `/troubleshoot` can diagnose whether this is the cause.
 
 ## Feedback and support
 
-- **Pilot questions and feedback:** contact your Netgain pilot lead.
+- **Questions and feedback:** contact Netgain Support — see netgain.tech for contact details.
 - **Setup issues** (MCP won't connect, tools not visible): see [CONNECTORS — Common issues](CONNECTORS.md#common-issues).
-- **Plugin issues** (wrong output, unexpected behavior): try `/troubleshoot` first, then file a GitHub issue or escalate to your pilot lead.
+- **Plugin issues** (wrong output, unexpected behavior): try `/troubleshoot` first, then contact Netgain Support.

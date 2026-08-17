@@ -31,11 +31,11 @@ The plugin tells Cowork it needs the NetSuite MCP server. It does not embed a UR
 
 ## Installation
 
-This plugin is for **Claude Cowork** (Team or Enterprise). During the pilot, the simplest way in is **per-user, via a Personal marketplace** — no admin setup required. A workspace admin can alternatively roll it out to everyone via ZIP upload.
+This plugin is for **Claude Cowork** (Team or Enterprise). The simplest way in is **per-user, via a Personal marketplace** — no admin setup required. A workspace admin can alternatively roll it out to everyone via ZIP upload.
 
 > **Heads-up:** the **Organization settings → Plugins → Add plugins → Sync from GitHub** flow only lists *private/internal* repos, so it will **not** show this public repo. Use the Personal path below (or the ZIP option) — don't try to add the public repo through org GitHub sync.
 
-### Install it yourself (recommended for the pilot)
+### Install it yourself (recommended)
 
 1. Open the Claude Cowork desktop app.
 2. Click **Customize** in the left sidebar to open the **Directory**.
@@ -146,9 +146,9 @@ The plugin is built to be a careful, controller-aligned copilot:
 - **Cites specific transactions and amounts** rather than general claims. If the data doesn't support an answer, the plugin says so rather than inventing one.
 - **Defaults to NetCash-specific MCP tools** over generic NetSuite tools. Falls back to SuiteQL only when canned NetCash tools can't express the request.
 
-## Pilot considerations
+## Known limitations
 
-A few areas of NetCash have known rough edges that the plugin works around during the v1 pilot. These are tracked and resolve as NetCash MCP coverage expands:
+A few areas of NetCash have known rough edges that the plugin works around. These resolve as NetCash MCP coverage expands:
 
 - **Bank-feed integrations and automation rules.** Some bank-feed integrations don't auto-trigger NetCash's automation-rule chain when transactions land. If you've set up rules that aren't firing on transactions from a particular provider, `/troubleshoot` can diagnose whether this is the cause.
 - **Single-subsidiary instances.** On non-OneWorld NetSuite, subsidiary-grouped views (cash position by subsidiary, exception summary by subsidiary) collapse to one bucket. The plugin detects this and drops the subsidiary column from output rather than rendering redundant rows — it'll tell you when it's doing so.
@@ -156,7 +156,7 @@ A few areas of NetCash have known rough edges that the plugin works around durin
 
 ## Versioning
 
-Semantic versioning. `0.1.x` = internal pilot. `0.x.x` = pilot phase. `1.0.0` = public Netgain release. See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+Semantic versioning. See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
 ## License
 
@@ -164,10 +164,8 @@ Apache License 2.0. See [LICENSE](LICENSE).
 
 ## Support
 
-**Pilot users:** Contact your Netgain pilot lead with feedback, questions, or issues. Bug reports filed in this GitHub repository are also welcome.
-
 **Setup issues** (NetSuite MCP won't connect, NetCash tools not visible, authentication errors): see [CONNECTORS.md — Common issues](CONNECTORS.md#common-issues) first.
 
-**Plugin issues** (wrong output, unexpected behavior, skill errors): try `/troubleshoot` with a description of the symptom — the plugin has a named-failure-mode diagnostic that resolves five common patterns directly. If `/troubleshoot` can't diagnose, file a GitHub issue or escalate to your Netgain pilot lead.
+**Plugin issues** (wrong output, unexpected behavior, skill errors): try `/troubleshoot` with a description of the symptom — the plugin has a named-failure-mode diagnostic that resolves five common patterns directly. If `/troubleshoot` can't diagnose it, contact Netgain Support.
 
 For Netgain Support contact information, see netgain.tech.
