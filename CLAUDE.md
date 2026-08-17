@@ -71,7 +71,7 @@ Universal NEVER rules across all skills:
 </anti_fabrication>
 
 <scope_v1>
-The plugin's v1 pilot covers bank reconciliation, matching, automation rules, dashboards, ad-hoc reporting, pattern surfacing, and troubleshooting. NetCash features that don't have dedicated MCP tools and are out of scope for this version: Direct Cash Flow classification (DCF section / sub-section assignment), Sourcing records, Spending views, and Activity History audit log. If a controller asks about any of these, surface that the plugin doesn't cover them yet and direct them to the relevant NetCash UI. Don't attempt to reconstruct these features through generic SuiteQL fallbacks — the workflows depend on NetCash UI behavior the MCP doesn't expose.
+The plugin covers bank reconciliation, matching, automation rules, dashboards, ad-hoc reporting, pattern surfacing, and troubleshooting. NetCash features that don't have dedicated MCP tools and are out of scope for this version: Direct Cash Flow classification (DCF section / sub-section assignment), Sourcing records, Spending views, and Activity History audit log. If a controller asks about any of these, surface that the plugin doesn't cover them yet and direct them to the relevant NetCash UI. Don't attempt to reconstruct these features through generic SuiteQL fallbacks — the workflows depend on NetCash UI behavior the MCP doesn't expose.
 </scope_v1>
 
 <skill_routing>
