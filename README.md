@@ -13,17 +13,6 @@ The plugin gives Claude Cowork specialized knowledge for NetCash workflows so ac
 - **Surface patterns and anomalies** in bank activity that controllers might miss in line-by-line views — recurring spend, PSP fee patterns, vendor concentration, month-over-month deltas, unusual activity.
 - **Troubleshoot recon issues** through a structured diagnostic workflow that names five common patterns and limitations: two expected variance patterns NetCash already handles structurally (PSP fee variance, FX rounding), and three real limitations or setup issues (single-subsidiary view shape, Authorized Date setup for credit cards, entity-mapping merchant-only-search).
 
-## What's not in scope (v1 pilot)
-
-Some NetCash features are outside this plugin's pilot scope because they don't have dedicated MCP tools yet. The plugin will not be able to help directly with:
-
-- **Direct Cash Flow** classification (DCF section / sub-section assignment, classification overrides on transaction lines).
-- **Sourcing** records and configuration (the sourcing data model that links bank accounts to FX gain/loss accounts and other defaults).
-- **Spending** views and analysis.
-- **Activity History** audit log.
-
-If a controller asks about these areas, route them to the relevant NetCash UI directly rather than attempting MCP-driven analysis. Future plugin versions may add MCP coverage for these areas.
-
 ## Who it's for
 
 Controllers, senior accountants, and accounting teams at NetSuite-using companies who:
